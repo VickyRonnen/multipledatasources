@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Database Procedures</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Database Procedures Results</h1>
+
+    <div class="row mb-3">
+        <div class="col">
+            <a class="btn btn-secondary" href="/persons">← Back to List</a>
+        </div>
+    </div>
+
+    <div class="alert alert-danger" role="alert" th:if="${error}">
+        <strong>Error:</strong> <span th:text="${error}"></span>
+    </div>
+
+    <div class="row">
+        <!-- Primary Database Procedures -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>Primary Database Procedures</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h5>public.get_person_count</h5>
+                        <p class="lead" th:text="${primaryCount != null} ? ${primaryCount} : 'Not available'"></p>
+                    </div>
+                    <div class="mb-3">
+                        <h5>schema1.get_person_count</h5>
+                        <p class="lead" th:text="${primaryCount2 != null} ? ${primaryCount2} : 'Not available'"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Secondary Database Procedures -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>Secondary Database Procedures</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h5>public.get_person_count</h5>
+                        <p class="lead" th:text="${secondaryCount != null} ? ${secondaryCount} : 'Not available'"></p>
+                    </div>
+                    <div class="mb-3">
+                        <h5>schema1.get_person_count</h5>
+                        <p class="lead" th:text="${secondaryCount2 != null} ? ${secondaryCount2} : 'Not available'"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Ternary Database Procedures -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>Ternary Database Procedures</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h5>public.get_person_count</h5>
+                        <p class="lead" th:text="${ternaryCount != null} ? ${ternaryCount} : 'Not available'"></p>
+                    </div>
+                    <div class="mb-3">
+                        <h5>schema1.get_person_count</h5>
+                        <p class="lead" th:text="${ternaryCount2 != null} ? ${ternaryCount2} : 'Not available'"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4>Refresh Procedures</h4>
+                </div>
+                <div class="card-body">
+                    <p>Click the button below to refresh the procedure results:</p>
+                    <a class="btn btn-info" href="/persons/procedures">Refresh Results</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
